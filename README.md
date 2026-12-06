@@ -1,5 +1,7 @@
 # Controller Bridge for Fire TV
 
+Purpose of this is to use a 2015 Steam controller via Bluetooth and various other controllers I have laying around unused with the Amazon Luna service and Sunshine/Moonlight streaming to a local PC using the Fire TV as hassle free as possible. Goal is to make wired and wireless controllers all work through a single controller hub. There is no affiliation with these brands and the project is free to use. The Windows compatibility and detection is not needed, but used for testing. The Steam controller was the focus of this. Maybe someone finds this useful. I will add more details and instructions later.
+
 Free, open-source firmware for the Raspberry Pi Pico 2 W (version pico-2.4).
 
 **Status: source preview.** The first firmware download follows once the project has its own
@@ -96,7 +98,7 @@ controller; `DPAD_HYSTERESIS_DEGREES` stops flicker at zone edges).
 (P3, P4) are buttons 16 and 17 (Windows shows them; Android may not use them). With
 `GAMEPAD_WINDOWS_COMPATIBLE` false they are Android's BUTTON_1 and BUTTON_2 instead.
 
-**Other features.** Stick centring when a controller connects; a warning buzz (3 pulses) at
+**Other features.** Stick centering when a controller connects; a warning buzz (3 pulses) at
 low battery; Xbox 360 wireless pads switch off 30 seconds after the Fire TV goes to sleep; a
 button press can wake the Fire TV (if it allows that); the board restarts itself if it ever
 hangs (about 3 seconds).
