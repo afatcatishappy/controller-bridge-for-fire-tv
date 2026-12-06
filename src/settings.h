@@ -34,10 +34,10 @@
 #define TRIGGER_AXES TRIGGERS_AUTO
 
 // Steam Controller D-pad (the left trackpad, pressed in): pico-1.9 gives it diagonals like an
-// Xbox D-pad (two neighbouring directions at once, e.g. up + right). The direction comes from
+// Xbox D-pad (two neighboring directions at once, e.g. up + right). The direction comes from
 // where the thumb is when the pad clicks: eight zones, each diagonal DPAD_DIAGONAL_DEGREES wide
 // (45 = all eight equal; smaller = straight directions easier to hit; 0 = four directions only,
-// the controller's own). A click near the centre keeps the controller's own direction.
+// the controller's own). A click near the center keeps the controller's own direction.
 // pico-2.3 (testing showed straight left read as left + down, and sliding round the pad gave
 // only diagonals): diagonals narrowed to 35; the reading is turned back by the pad's 15-degree
 // rotation in the controller body (as SDL does); a 4-degree hysteresis stops edge flicker; and
@@ -45,7 +45,7 @@
 // pico-2.4 (after testing 2.3): diagonals widened again to 40 for fighting-game
 // motions (45 = all eight zones equal, like an even 8-way split).
 #define DPAD_DIAGONAL_DEGREES 40
-#define DPAD_CENTRE_DEADZONE_PERCENT 20
+#define DPAD_CENTER_DEADZONE_PERCENT 20
 #define DPAD_PAD_ROTATION_DEGREES 15    // 0 = raw pad position
 #define DPAD_HYSTERESIS_DEGREES 4
 
@@ -71,15 +71,15 @@
 #define USB_HOST_DP_PIN 16  // D- is always the next pin
 
 // ----- Mapping -----
-#define STICK_DEADZONE_PERCENT 5        // stick travel ignored around the centre
+#define STICK_DEADZONE_PERCENT 5        // stick travel ignored around the center
 #define TRIGGER_USE_CLICK true          // L2/R2 buttons follow the trigger's own click, if it has one
 #define TRIGGER_PRESS_PERCENT 95        // otherwise pressed at this much travel...
 #define TRIGGER_RELEASE_PERCENT 90      // ...and released below this
 #define SEND_DIGITAL_TRIGGERS false     // false: triggers are analog only, like an Xbox controller
 #define GRIPS_ALSO_A_AND_X false        // Steam Controller grips also press A (left) and X (right)
 
-// Stick centring when a controller connects: the resting position is measured and taken as
-// the centre, unless the stick is pushed further than this (then nothing is changed).
+// Stick centering when a controller connects: the resting position is measured and taken as
+// the center, unless the stick is pushed further than this (then nothing is changed).
 #define STICK_CENTERING true
 #define STICK_CENTER_MAX_PERCENT 20
 
@@ -115,7 +115,7 @@
 #define COMBO_WINDOW_MS 150
 #define COMBO_TAP_MS 40
 #define LIZARD_MOUSE_SPEED 75           // percent at full speed (pico-1.6: 25 % slower than 100)
-// Right trackpad as a trackball (pico-2.0, modelled on the Steam Controller's own trackball
+// Right trackpad as a trackball (pico-2.0, modeled on the Steam Controller's own trackball
 // mode): slow finger movement moves the cursor LIZARD_PRECISION_PERCENT as far per mm as
 // fast movement (fine control), rising to full between the two speeds below; a little
 // smoothing removes jitter; a resting or pressing thumb does not nudge the cursor; a flick

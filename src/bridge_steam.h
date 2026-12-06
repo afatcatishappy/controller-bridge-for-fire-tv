@@ -36,7 +36,7 @@ void bridge_steam_tick(struct uni_hid_device_s* d, bool right, bool left, uint16
 extern volatile bool bridge_steam_gyro_enable;
 
 // Left-trackpad D-pad (patch 10, pico-1.9): width of each diagonal zone in degrees when the pad
-// is clicked (0 = the controller's own four quadrants), and the centre dead zone in percent.
+// is clicked (0 = the controller's own four quadrants), and the center dead zone in percent.
 extern volatile uint8_t bridge_steam_dpad_diagonal_deg;
 extern volatile uint8_t bridge_steam_dpad_deadzone_pct;
 // pico-2.3: the pad's rotation in the controller body (degrees, turned back clockwise) and the

@@ -11,7 +11,7 @@ extern "C" {
 
 // Gamepad report (16 bytes). Android sees:
 //   x, y = left stick; z, rz = right stick; brake / accel = LT / RT (0..1023);
-//   hat = D-pad (0 = centred, 1 = up, then clockwise to 8 = up-left);
+//   hat = D-pad (0 = centered, 1 = up, then clockwise to 8 = up-left);
 //   buttons bit n = gamepad button n+1 (GP_BTN_*); extra bit 0/1 = BUTTON_1 / BUTTON_2.
 typedef struct __attribute__((packed)) {
     int16_t x, y, z, rz;

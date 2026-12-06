@@ -1,11 +1,11 @@
 # Controller Bridge for Fire TV
 
-Purpose of this is to use a 2015 Steam controller via Bluetooth and various other controllers I have laying around unused with the Amazon Luna service and Sunshine/Moonlight streaming to a local PC using the Fire TV as hassle free as possible. Goal is to make wired and wireless controllers all work through a single controller hub. There is no affiliation with these brands and the project is free to use. The Windows compatibility and detection is not needed, but used for testing. The Steam controller was the focus of this. Maybe someone finds this useful. I will add more details and instructions later.
+The purpose of this project is to use a 2015 Steam Controller over Bluetooth, and various other controllers I have lying around unused, with the Amazon Luna service and with Sunshine/Moonlight streaming from a local PC, using the Fire TV as hassle-free as possible. The goal is to make wired and wireless controllers all work through a single controller hub. There is no affiliation with these brands, and the project is free to use. The Windows compatibility and detection are not needed, but were used for testing. The Steam Controller was the main focus of this project. Maybe someone will find this useful. I will add more details and instructions later.
 
 Free, open-source firmware for the Raspberry Pi Pico 2 W (version pico-2.4).
 
 **Status: source preview.** The first firmware download follows once the project has its own
-USB product ID (see "Licence").
+USB product ID (see "License").
 
 Plugs into a Fire TV (through a USB OTG hub) and shows up as up to four ordinary USB gamepads,
 plus a small keyboard, a mouse and media keys. Controllers connect to the board, not to the
@@ -43,7 +43,7 @@ should work; these are simply the ones used for testing.
 | 21 (GP16) | D+ | D+ (green, header pin 5) |
 | 22 (GP17) | D- | D- (white, header pin 3) |
 
-22 ohm resistors in series with D+ and D- are optional. The 5 V comes from the Fire TV side
+22-ohm resistors in series with D+ and D- are optional. The 5 V comes from the Fire TV side
 (the Pico's own USB port), so it is limited by what the OTG hub supplies; a powered hub helps
 with several wired controllers.
 
@@ -86,10 +86,13 @@ trackpad, scroll on the left, A = Enter, B = Escape, Select = Tab, Y = Ctrl + Al
 clicks = mouse buttons). The right trackpad works like the Steam Controller's own trackball
 mode: slow movements are fine and precise, a flick keeps the cursor rolling until friction
 stops it (touch the pad to stop it), and light clicks follow the rolling (settings
-`LIZARD_PRECISION_PERCENT`, `LIZARD_TRACKBALL_FRICTION`, `HAPTIC_TICK_PULSE_US`). Press both grips together and hold them to aim with the gyro; one grip on its own is its
-button (left = C, right = Z).
-The left trackpad, pressed in, is the D-pad with diagonals like an Xbox D-pad: the direction
-comes from where your thumb is while it stays clicked, so sliding round the pad goes through
+`LIZARD_PRECISION_PERCENT`, `LIZARD_TRACKBALL_FRICTION`, `HAPTIC_TICK_PULSE_US`).
+
+**Gyro aiming.** Press both grips together and hold them to aim with the gyro; one grip on
+its own is its button (left = C, right = Z).
+
+**D-pad.** The left trackpad, pressed in, is the D-pad with diagonals like an Xbox D-pad: the direction
+comes from where your thumb is while it stays clicked, so sliding around the pad goes through
 all eight (`DPAD_DIAGONAL_DEGREES` sets how wide the diagonals are, 40 by default, 0 = four
 directions only; `DPAD_PAD_ROTATION_DEGREES` allows for the pad's 15-degree tilt in the
 controller; `DPAD_HYSTERESIS_DEGREES` stops flicker at zone edges).
@@ -171,10 +174,10 @@ ninja -C build
 The result is `build/controller_bridge.uf2`. The tests in `tests/` run on a PC with gcc
 (see the commands at the top of each file).
 
-## Licence
+## License
 
 MIT for this project's own code (`LICENSE`). Libraries and copied files keep their own
-licences; see `THIRD_PARTY_NOTICES.md`. The Bluetooth parts may only be used on Raspberry Pi
+licenses; see `THIRD_PARTY_NOTICES.md`. The Bluetooth parts may only be used on Raspberry Pi
 hardware or for personal, non-commercial use (see the notices).
 
 USB ID: the project is waiting for its own product ID from pid.codes. Until then the source
@@ -213,7 +216,7 @@ Written with help from Claude, an AI assistant made by Anthropic.
 
 ## Trademarks
 
-Fire TV is a trademark of Amazon.com, Inc. or its affiliates. Xbox, Xbox Elite and Windows are
+Fire TV and Luna are trademarks of Amazon.com, Inc. or its affiliates. Xbox, Xbox Elite and Windows are
 trademarks of the Microsoft group of companies. Steam and Steam Controller are trademarks of
 Valve Corporation. Android is a trademark of Google LLC. DualShock and DualSense are trademarks
 of Sony Interactive Entertainment Inc. Nintendo Switch is a trademark of Nintendo. Raspberry Pi

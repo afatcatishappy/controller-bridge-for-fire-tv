@@ -78,7 +78,7 @@ static inline bool comboUpdate(ComboFilter& f, const bool raw[2], bool otherHeld
 // ----- Right trackpad -> mouse, as a trackball (pico-2.0) -----
 // Input: running totals of finger movement on the pad (pad units, 65536 across the 40 mm pad,
 // y down-positive) and whether a finger is on the pad. Output: whole mouse counts to send.
-// Modelled on the Steam Controller's trackpad mouse settings (Steam's "input source modes"):
+// Modeled on the Steam Controller's trackpad mouse settings (Steam's "input source modes"):
 //   - smoothing: removes jitter (each finger step is blended with the previous one);
 //   - minimum movement threshold: from rest, movement is held back until it passes a small
 //     distance, so a resting or pressing thumb does not nudge the cursor;

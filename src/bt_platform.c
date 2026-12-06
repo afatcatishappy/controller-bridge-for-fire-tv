@@ -89,7 +89,7 @@ static void plat_init(int argc, const char** argv) {
     (void)argv;
     bridge_steam_gyro_enable = GYRO_AIMING;
     bridge_steam_dpad_diagonal_deg = DPAD_DIAGONAL_DEGREES;
-    bridge_steam_dpad_deadzone_pct = DPAD_CENTRE_DEADZONE_PERCENT;
+    bridge_steam_dpad_deadzone_pct = DPAD_CENTER_DEADZONE_PERCENT;
     bridge_steam_dpad_rotation_deg = DPAD_PAD_ROTATION_DEGREES;
     bridge_steam_dpad_hysteresis_deg = DPAD_HYSTERESIS_DEGREES;
 }

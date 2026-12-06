@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-// Normalised buttons (every controller type is converted to these)
+// Normalized buttons (every controller type is converted to these)
 enum {
     PAD_A = 1u << 0,
     PAD_B = 1u << 1,

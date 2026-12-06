@@ -71,7 +71,7 @@ int main() {
   run(2);
   CHECK(pad_out[0].buttons == 0 && pad_out[0].x == 0 && pad_out[0].hat == HAT_C);
 
-  // --- stick centring at connect ---
+  // --- stick centering at connect ---
   connect(1, SRC_KIND_BT);
   st[1].in.lx = 3000; st[1].in.ly = -2000; update(1);
   run(20);
@@ -82,7 +82,7 @@ int main() {
   CHECK(pad_out[2].x == 32767);
   st[1].in.lx = -32767; update(1); run(2);
   CHECK(pad_out[2].x == -32767);
-  // pushed too far at connect: no centring
+  // pushed too far at connect: no centering
   connect(2, SRC_KIND_BT);
   st[2].in.lx = 20000; update(2);
   for (int i = 0; i < 50; i++) { update(2); run(10); }

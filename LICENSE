@@ -21,7 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---------------------------------------------------------------------------
-This licence covers the project's own code only. The files in bp32_patches/
+This license covers the project's own code only. The files in bp32_patches/
 are modified copies of Bluepad32 files and stay under the Apache License 2.0
-(see their headers). Libraries used by the firmware keep their own licences;
+(see their headers). Libraries used by the firmware keep their own licenses;
 see THIRD_PARTY_NOTICES.md.

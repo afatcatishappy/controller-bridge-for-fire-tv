@@ -1,9 +1,9 @@
 // dpad8.h - 8-direction D-pad from a trackpad position (pico-1.9, reworked in pico-2.3).
 //
 // The Steam Controller reports its left-trackpad D-pad as four click quadrants, one direction
-// at a time. An Xbox D-pad also gives the diagonals (two neighbouring directions at once), so
+// at a time. An Xbox D-pad also gives the diagonals (two neighboring directions at once), so
 // the bridge works the direction out from where the thumb is while the pad is clicked: eight
-// zones around the centre. Each diagonal zone is diag_deg wide (45 = all eight zones equal;
+// zones around the center. Each diagonal zone is diag_deg wide (45 = all eight zones equal;
 // 0 = four directions only); the four straight zones share the rest.
 //
 // pico-2.3:
@@ -34,7 +34,7 @@ static inline float dpad8_angle_off(float a, float b) {
 
 // x right-positive, y up-positive, raw pad units (-32768..32767). prev = the last result for
 // this click (0 for a new click). rot_deg turns the reading back by that many degrees
-// (positive = clockwise). Returns 0 inside the centre dead zone (deadzone_pct of the radius),
+// (positive = clockwise). Returns 0 inside the center dead zone (deadzone_pct of the radius),
 // where the caller keeps the controller's own quadrant.
 static inline uint8_t dpad8_update(uint8_t prev, int32_t x, int32_t y, int diag_deg, int rot_deg, int hyst_deg,
                                    int deadzone_pct) {

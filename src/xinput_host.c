@@ -7,7 +7,7 @@
 // A USB hub between the board and the controllers is fine.
 //
 // The packet formats are publicly documented by many open drivers; the byte layouts here
-// follow the Linux xpad driver's documented behaviour, written from scratch for this firmware
+// follow the Linux xpad driver's documented behavior, written from scratch for this firmware
 // (no code copied).
 //
 // Xbox 360 ring light codes (xinput_led_code):

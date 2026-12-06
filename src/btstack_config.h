@@ -1,7 +1,7 @@
 // btstack_config.h - copied unchanged from Bluepad32's Pico W example
 // (examples/pico_w/src/btstack_config.h, Copyright 2019 Ricardo Quesada, Apache License 2.0), which is
 // based on Raspberry Pi's pico-examples (Copyright 2020 Raspberry Pi (Trading) Ltd., BSD 3-Clause).
-// Licence texts: third_party_licenses/Bluepad32-Apache-2.0.txt and Pico-SDK-BSD-3-Clause.txt.
+// License texts: third_party_licenses/Bluepad32-Apache-2.0.txt and Pico-SDK-BSD-3-Clause.txt.
 #ifndef _PICO_BTSTACK_BTSTACK_CONFIG_H
 #define _PICO_BTSTACK_BTSTACK_CONFIG_H
 

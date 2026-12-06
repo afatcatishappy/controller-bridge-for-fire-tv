@@ -5,7 +5,7 @@
 //   - a player number (slot): the lowest free one when it connects; Guide + LB / RB moves it
 //     (swapping with whoever has that number). Shown on Xbox 360 ring lights, or by buzzing
 //     once per player number on other controllers.
-//   - stick centring at connect, dead zone, trigger handling, button mapping.
+//   - stick centering at connect, dead zone, trigger handling, button mapping.
 //   - the Guide button functions (Home, volume, play/pause, pairing, forget pairings).
 //   - lizard mode on Steam Controllers (Start + Select): mouse, scroll and a few keys.
 //   - gyro aiming on Steam Controllers (hold both grips; one grip alone is its button).
@@ -50,7 +50,7 @@ static const PointerConfig POINTER_CONFIG = {
     60       // still this long = at rest again
 };
 
-static const uint32_t CENTER_START_MS = 150;  // centring samples taken 150..400 ms after the first report
+static const uint32_t CENTER_START_MS = 150;  // centering samples taken 150..400 ms after the first report
 static const uint32_t CENTER_END_MS = 400;
 static const uint32_t PLAYER_SHOW_DELAY_MS = 500;
 static const uint32_t HOME_TAP_MS = 100;
@@ -85,7 +85,7 @@ struct Source {
     uint32_t firstReportMs = 0;
     uint32_t waitingSinceMs = 0;
 
-    // stick centring
+    // stick centering
     bool centerDone = false;
     int32_t sum[4] = {0, 0, 0, 0};
     int32_t samples = 0;
@@ -317,7 +317,7 @@ static void onDisconnect(int src, uint32_t now) {
     assignWaiting(now);
 }
 
-// ----- Stick centring -----
+// ----- Stick centering -----
 static void centringUpdate(Source& s, bool newReport, uint32_t now) {
     if (s.centerDone)
         return;

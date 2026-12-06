@@ -1,9 +1,9 @@
 // Controller Bridge for Fire TV (Pico 2 W firmware): patched copy of Bluepad32's
 // src/components/bluepad32/parser/uni_hid_parser_steam.c (develop branch, commit 36ece15).
-// The original copyright and licence notice below is unchanged (Apache 2.0). Changes are
+// The original copyright and license notice below is unchanged (Apache 2.0). Changes are
 // marked "Bridge patch":
 //   1. Right trackpad click (0x040000) -> BUTTON_THUMB_R (R3).
-//   2. Right stick re-centres while no finger is on the right trackpad (0x100000).
+//   2. Right stick re-centers while no finger is on the right trackpad (0x100000).
 //   3. Back grips on their own bits (0x4000 left, 0x8000 right) instead of A and X.
 //   6. Running totals of finger movement on the right trackpad, per controller, for
 //      lizard mode (read with bridge_steam_get_pads()).
@@ -14,7 +14,7 @@
 //      a time; a newer pulse for the same pad replaces one still waiting.
 //  10. (pico-1.9) Left-trackpad D-pad with diagonals: while the pad is clicked (0x020000) the
 //      direction comes from the thumb position, eight zones (dpad8.h), like an Xbox D-pad;
-//      the controller's own four quadrants (0x0100-0x0800) are kept in the centre dead zone.
+//      the controller's own four quadrants (0x0100-0x0800) are kept in the center dead zone.
 //      pico-2.3: the reading is turned back by the pad's 15-degree rotation, zone edges have
 //      hysteresis, and the direction is updated for each new left-pad position while clicked.
 //  11. (pico-2.0) bridge_steam_tick(): one short single pulse (tens to hundreds of

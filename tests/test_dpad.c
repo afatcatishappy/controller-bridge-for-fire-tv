@@ -7,7 +7,7 @@
 static int fails = 0;
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); fails++; } } while (0)
 
-#define R 30000  // a click well away from the centre
+#define R 30000  // a click well away from the center
 #define PI 3.14159265f
 
 static uint8_t at(float deg, int diag) {
@@ -20,7 +20,7 @@ static uint8_t at(float deg, int diag) {
 static uint8_t phys(uint8_t prev, float deg) {
   float a = (deg + 15.0f) * PI / 180.0f;
   return dpad8_update(prev, (int32_t)(R * cosf(a)), (int32_t)(R * sinf(a)), DPAD_DIAGONAL_DEGREES,
-                      DPAD_PAD_ROTATION_DEGREES, DPAD_HYSTERESIS_DEGREES, DPAD_CENTRE_DEADZONE_PERCENT);
+                      DPAD_PAD_ROTATION_DEGREES, DPAD_HYSTERESIS_DEGREES, DPAD_CENTER_DEADZONE_PERCENT);
 }
 
 static int zone(uint8_t d) {  // 0 = right, 1 = up-right ... 7 = down-right; -1 = other
@@ -31,7 +31,7 @@ static int zone(uint8_t d) {  // 0 = right, 1 = up-right ... 7 = down-right; -1 
 }
 
 int main(void) {
-  // --- pico-1.9 behaviour (no rotation, no hysteresis) ---
+  // --- pico-1.9 behavior (no rotation, no hysteresis) ---
   CHECK(at(0, 45) == DPAD8_RIGHT);
   CHECK(at(90, 45) == DPAD8_UP);
   CHECK(at(180, 45) == DPAD8_LEFT);
