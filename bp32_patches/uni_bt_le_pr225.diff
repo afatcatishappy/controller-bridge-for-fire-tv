@@ -1,0 +1,99 @@
+diff --git a/src/components/bluepad32/bt/uni_bt_le.c b/src/components/bluepad32/bt/uni_bt_le.c
+index 9acd7a2..18d2499 100644
+--- a/src/components/bluepad32/bt/uni_bt_le.c
++++ b/src/components/bluepad32/bt/uni_bt_le.c
+@@ -92,6 +92,23 @@
+ 
+ static bool is_scanning;
+ static bool ble_enabled;
++
++// Controller Bridge for Fire TV: Bluepad32 PR 225 ("Fix Steam Controller directed BLE reconnect",
++// 2026-09-24), applied by hand to the develop branch. A bonded Steam Controller reconnects
++// with directed advertising (event type 1), which has no name or appearance.
++static bool is_bonded_address(const bd_addr_t addr, bd_addr_type_t addr_type) {
++    bd_addr_t entry_address;
++    int entry_address_type;
++
++    for (int i = 0; i < le_device_db_max_count(); i++) {
++        entry_address_type = (int)BD_ADDR_TYPE_UNKNOWN;
++        le_device_db_info(i, &entry_address_type, entry_address, NULL);
++        if (entry_address_type == (int)addr_type && memcmp(entry_address, addr, sizeof(bd_addr_t)) == 0)
++            return true;
++    }
++
++    return false;
++}
+ static hci_con_handle_t just_works_fallback_con_handle = UNI_BT_CONN_HANDLE_INVALID;
+ static bool just_works_fallback_tried;
+ 
+@@ -513,8 +530,9 @@ static void uni_sm_packet_handler(uint8_t packet_type, uint16_t channel, uint8_t
+             logi("SM_EVENT_IDENTITY_RESOLVING_STARTED\n");
+             break;
+         case SM_EVENT_IDENTITY_RESOLVING_FAILED:
+-            sm_event_identity_created_get_address(packet, addr);
+-            logi("Identity resolving failed for %s\n\n", bd_addr_to_str(addr));
++            sm_event_identity_resolving_failed_get_address(packet, addr);
++            logi("Identity resolving failed for type %u address %s\n",
++                 sm_event_identity_resolving_failed_get_addr_type(packet), bd_addr_to_str(addr));
+             break;
+         case SM_EVENT_IDENTITY_RESOLVING_SUCCEEDED:
+             sm_event_identity_resolving_succeeded_get_identity_address(packet, addr);
+@@ -1049,6 +1067,12 @@ void uni_bt_le_on_gap_event_advertising_report(const uint8_t* packet, uint16_t s
+     }
+ 
+     gap_event_advertising_report_get_address(packet, addr);
++    // PR 225: address type and rssi read first; directed advertising from a bonded device.
++    addr_type = gap_event_advertising_report_get_address_type(packet);
++    rssi = gap_event_advertising_report_get_rssi(packet);
++    bool is_directed_bonded =
++        gap_event_advertising_report_get_advertising_event_type(packet) == 1 && is_bonded_address(addr, addr_type);
++
+     if (uni_hid_device_get_instance_for_address(addr)) {
+         // Ignore, address already found
+         return;
+@@ -1056,14 +1080,25 @@ void uni_bt_le_on_gap_event_advertising_report(const uint8_t* packet, uint16_t s
+ 
+     adv_event_get_data(packet, size, &appearance, name, &adv_vid, &adv_pid);
+ 
++    bool is_steam_controller = strcmp(name, "SteamController") == 0;
++    if (is_directed_bonded) {
++        is_steam_controller = true;
++        appearance = UNI_BT_HID_APPEARANCE_GAMEPAD;
++        strcpy(name, "SteamController");
++    }
++
+     if (appearance != UNI_BT_HID_APPEARANCE_GAMEPAD && appearance != UNI_BT_HID_APPEARANCE_JOYSTICK &&
+-        appearance != UNI_BT_HID_APPEARANCE_MOUSE && appearance != UNI_BT_HID_APPEARANCE_KEYBOARD) {
++        appearance != UNI_BT_HID_APPEARANCE_MOUSE && appearance != UNI_BT_HID_APPEARANCE_KEYBOARD &&
++        !is_steam_controller) {
+         // Don't log it. There too many devices advertising themselves.
+         if (appearance != 0 || strlen(name) != 0)
+             logd("Not a HID controller, appearance: %#x, name =%s\n", appearance, name);
+         return;
+     }
+ 
++    if (is_steam_controller && appearance == 0)
++        appearance = UNI_BT_HID_APPEARANCE_GAMEPAD;
++
+     switch (appearance) {
+         case UNI_BT_HID_APPEARANCE_MOUSE:
+             cod = UNI_BT_COD_MAJOR_PERIPHERAL | UNI_BT_COD_MINOR_MICE;
+@@ -1082,9 +1117,6 @@ void uni_bt_le_on_gap_event_advertising_report(const uint8_t* packet, uint16_t s
+             break;
+     }
+ 
+-    addr_type = gap_event_advertising_report_get_address_type(packet);
+-    rssi = gap_event_advertising_report_get_rssi(packet);
+-
+     logi("Device found: %s (%s)", bd_addr_to_str(addr), addr_type == 0 ? "public" : "random");
+     logi(", appearance %#x / COD %#x", appearance, cod);
+     logi(", rssi %u dBm", rssi);
+@@ -1227,7 +1259,7 @@ void uni_bt_le_setup(void) {
+     // scan_parameters_service_client_init();
+     device_information_service_client_init();
+ 
+-    gap_set_scan_parameters(0 /* type: passive */, 48 /* interval */, 48 /* window */);
++    gap_set_scan_parameters(1 /* type: active (PR 225) */, 48 /* interval */, 48 /* window */);
+ }
+ 
+ void uni_bt_le_scan_start(void) {
